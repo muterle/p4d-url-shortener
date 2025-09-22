@@ -1,0 +1,2 @@
+import { Schema } from 'mongoose';
+export const TransactionSchema = new Schema({ user:{ type: Schema.Types.ObjectId, ref:'User' }, type: { type: String, enum: ['link_charge','click_charge','refund','topup'] }, amountCents:{ type:Number }, status:{ type:String, enum:['pending','paid','failed'], default:'pending' }, reference:String, relatedLink:{ type: Schema.Types.ObjectId, ref:'Link' }, createdAt:{ type: Date, default: Date.now } });

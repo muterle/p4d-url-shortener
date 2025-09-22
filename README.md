@@ -1,24 +1,15 @@
-# URL Shortener
+URL Shortener - Complete project
 
-## Como rodar o projeto
+Conteúdo:
+- backend/: NestJS scaffold (api)
+- frontend/: Angular app (components, services, guards, tests)
+- backend-worker/: Redis worker
+- docker-compose.yml
+- setup.sh (script to commit & push to your repo)
 
-1. Clone este repositório:
-
-   ```bash
-   git clone https://github.com/muterle/p4d-url-shortener.git
-   cd p4d-url-shortener
-   ```
-
-2. Suba os containers com Docker Compose:
-
-docker-compose up --build
-
-3. Acesse o frontend em http://localhost:4200
-4. O backend estará disponível em http://localhost:3000
-5. O worker Redis estará rodando em segundo plano processando os cliques.
-
-Observações
-
-Certifique-se de substituir STRIPE_SECRET_KEY no arquivo docker-compose.yml com sua chave de teste do Stripe.
-
-O MongoDB e o Redis serão inicializados automaticamente pelos containers Docker.
+Instruções rápidas:
+1. Extraia este ZIP.
+2. Edite setup.sh com sua URL de repositório (REPO_URL) se necessário.
+3. Execute `./setup.sh` para inicializar git e tentar dar push.
+4. Copie backend/.env.example para backend/.env e atualize as chaves.
+5. Rode `docker compose up --build`.

@@ -1,27 +1,41 @@
-version: "3"
+version: '3'
 services:
   mongo:
     image: mongo:6
     ports:
-      - "27017:27017"
+      - '27017:27017'
+    volumes:
+      - mongo_data:/data/db
   redis:
-    image: redis:6
+    image: redis:7
     ports:
-      - "6379:6379"
+      - '6379:6379'
   backend:
     build: ./backend
     ports:
-      - "3000:3000"
+      - '3000:3000'
     environment:
       - MONGO_URI=mongodb://mongo:27017/shortener
       - REDIS_URL=redis://redis:6379
-      - STRIPE_SECRET_KEY=sk_test_xxx
+      - JWT_SECRET=changeme
+      - STRIPE_SECRET_KEY=sk_test_change_me
+      - WEBHOOK_SECRET=whsec_change_me
+    depends_on:
+      - mongo
+      - redis
   worker:
     build: ./backend-worker
+    command: node index.js
+    environment:
+      - REDIS_URL=redis://redis:6379
+      - BACKEND_API=http://backend:3000/worker/process-clicks
+      - WORKER_TOKEN=worker_token_change_me
     depends_on:
-      - backend
       - redis
+      - backend
   frontend:
     build: ./frontend
     ports:
-      - "4200:80"
+      - '4200:80'
+volumes:
+  mongo_data:
