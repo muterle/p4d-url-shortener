@@ -1,0 +1,27 @@
+version: "3"
+services:
+  mongo:
+    image: mongo:6
+    ports:
+      - "27017:27017"
+  redis:
+    image: redis:6
+    ports:
+      - "6379:6379"
+  backend:
+    build: ./backend
+    ports:
+      - "3000:3000"
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/shortener
+      - REDIS_URL=redis://redis:6379
+      - STRIPE_SECRET_KEY=sk_test_xxx
+  worker:
+    build: ./backend-worker
+    depends_on:
+      - backend
+      - redis
+  frontend:
+    build: ./frontend
+    ports:
+      - "4200:80"
